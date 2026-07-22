@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riko</title>
+<link rel="shortcut icon" href="assets/image/logo.ico.png" type="image/x-icon">
+
+<!-- Bootstrap -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<!-- Particle js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+
+
+
+<script src="https://unpkg.com/siriwave/dist/siriwave.umd.min.js"></script>
+
+<!-- Added Modernizr (required) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+<script src="assets/vendore/texllate/jquery.lettering.js"></script>
+<script src="eel.js"></script>
+<script src="assets/vendore/texllate/jquery.fittext.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/textillate/0.4.0/jquery.textillate.min.js"></script>
+<script src="script.js"></script>
+
+
+
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/vendore/texllate/animate.css">
+
+<!-- Riko HUD scripts (visual only) -->
+
+</head>
+<body>
+
+    <!-- Conversation Sidebar (ChatGPT-like) -->
+    <div id="riko-sidebar-backdrop" class="riko-sidebar-backdrop" hidden></div>
+
+    <aside id="riko-sidebar" class="riko-sidebar" aria-label="Conversation sidebar">
+      <div class="riko-sidebar-header">
+        <div class="riko-sidebar-brand">
+          <span class="riko-brand-icon">✦</span>
+          <div class="riko-brand-text">
+            <div class="riko-brand-title">Conversations</div>
+            <div class="riko-brand-subtitle">Local • Private</div>
+          </div>
+        </div>
+        <button id="riko-close-sidebar" class="riko-icon-btn" title="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="riko-sidebar-tools">
+        <input id="riko-conv-search" class="riko-search" type="text" placeholder="Search chats..." autocomplete="off" />
+        <button id="riko-new-chat" class="riko-primary-btn">
+          <i class="bi bi-plus-lg"></i>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="riko-transcript-shell">
+        <div class="riko-transcript-scroll" id="riko-transcript-scroll">
+          <div id="riko-transcript-empty" class="riko-transcript-empty">
+            <div class="riko-transcript-empty-title">Start a conversation</div>
+            <div class="riko-transcript-empty-sub">Type in the chat box to auto-create a new chat.</div>
+          </div>
+          <div id="riko-transcript"></div>
+        </div>
+      </div>
+
+      <div class="riko-conv-list-wrap">
+        <div class="riko-list-title">Recent</div>
+        <div id="riko-conv-list" class="riko-conv-list"></div>
+      </div>
+    </aside>
+
+
+    <!-- Riko side-corner HUD widgets: separated from main Rikohood so they cannot disturb center/chat -->
+    <div class="riko-hud riko-hud--dock" aria-hidden="true">
+      <div class="riko-hud-corner riko-hud-corner--top-left">
+        <section class="riko-hud-panel">
+          <header class="riko-hud-panel-header">
+            <div class="riko-hud-title">AI Monitoring Panel</div>
+            <div class="riko-hud-subtitle">Live telemetry (simulated)</div>
+          </header>
+
+          <div class="riko-status-list">
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-online" aria-hidden="true"></span>
+              <span class="riko-status-key">Riko Status</span>
+              <span class="riko-status-val" id="aiState">Idle</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-standby" aria-hidden="true"></span>
+              <span class="riko-status-key">Wake Word</span>
+              <span class="riko-status-val" id="wakeWordState">Inactive</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready" aria-hidden="true"></span>
+              <span class="riko-status-key">Last Command</span>
+              <span class="riko-status-val" id="lastCommand" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
+            </div>
+
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-standby" aria-hidden="true"></span>
+              <span class="riko-status-key">Listening Mode</span>
+              <span class="riko-status-val" id="riko-stat-listening-mode">Standby</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready" aria-hidden="true"></span>
+              <span class="riko-status-key">Command Engine</span>
+              <span class="riko-status-val" id="riko-stat-command-engine">Ready</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-checking" aria-hidden="true"></span>
+              <span class="riko-status-key">Ollama Backend</span>
+              <span class="riko-status-val" id="riko-stat-ollama">Checking</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready2" aria-hidden="true"></span>
+              <span class="riko-status-key">Voice Module</span>
+              <span class="riko-status-val" id="riko-stat-voice">Ready</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-synced" aria-hidden="true"></span>
+              <span class="riko-status-key">Memory Core</span>
+              <span class="riko-status-val" id="riko-stat-memory">Synced</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-online" aria-hidden="true"></span>
+              <span class="riko-status-key">CPU</span>
+              <span class="riko-status-val" id="cpuValue">--%</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready" aria-hidden="true"></span>
+              <span class="riko-status-key">RAM</span>
+              <span class="riko-status-val" id="ramValue">--%</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-checking" aria-hidden="true"></span>
+              <span class="riko-status-key">Disk</span>
+              <span class="riko-status-val" id="diskValue">--%</span>
+            </div>
+
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-standby" aria-hidden="true"></span>
+              <span class="riko-status-key">Battery</span>
+              <span class="riko-status-val" id="batteryValue">--</span>
+            </div>
+
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready2" aria-hidden="true"></span>
+              <span class="riko-status-key">Network</span>
+              <span class="riko-status-val" id="networkStatus">--</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready2" aria-hidden="true"></span>
+              <span class="riko-status-key">↑ Upload</span>
+              <span class="riko-status-val" id="uploadSpeed">—</span>
+            </div>
+            <div class="riko-status-row">
+              <span class="riko-status-dot riko-dot-ready2" aria-hidden="true"></span>
+              <span class="riko-status-key">↓ Download</span>
+              <span class="riko-status-val" id="downloadSpeed">—</span>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <div class="riko-hud-corner riko-hud-corner--top-right">
+        <section class="riko-hud-analytics">
+          <header class="riko-hud-panel-header riko-hud-analytics-header">
+            <div class="riko-hud-title">AI Analytics</div>
+            <div class="riko-hud-subtitle">KPIs (placeholder)</div>
+          </header>
+
+          <div class="riko-analytics-grid">
+            <div class="riko-card">
+              <div class="riko-card-label">Total Commands</div>
+              <div class="riko-card-value" id="riko-ana-total-commands">1255</div>
+            </div>
+            <div class="riko-card">
+              <div class="riko-card-label">Voice Commands</div>
+              <div class="riko-card-value" id="riko-ana-voice-commands">619</div>
+            </div>
+            <div class="riko-card">
+              <div class="riko-card-label">Text Commands</div>
+              <div class="riko-card-value" id="riko-ana-text-commands">636</div>
+            </div>
+            <div class="riko-card">
+              <div class="riko-card-label">Success Rate</div>
+              <div class="riko-card-value" id="riko-ana-success-rate">98.3%</div>
+            </div>
+            <div class="riko-card riko-card-wide">
+              <div class="riko-card-label">Last Command</div>
+              <div class="riko-card-value" id="riko-ana-last-command">“Memory core synced”</div>
+            </div>
+            <div class="riko-card">
+              <div class="riko-card-label">Current Mode</div>
+              <div class="riko-card-value" id="riko-ana-current-mode">Core Listening</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="riko-hud-corner riko-hud-corner--bottom-right">
+        <section class="riko-activity">
+          <header class="riko-activity-header">
+            <div class="riko-activity-title">Process Monitor</div>
+          </header>
+          <div id="processList" class="riko-activity-feed" style="padding-bottom:10px;"></div>
+          <div class="riko-status-row" style="margin-top:10px;">
+            <span class="riko-status-dot riko-dot-ready2" aria-hidden="true"></span>
+            <span class="riko-status-key">Safety</span>
+            <span class="riko-status-val" id="safetyState">Safe</span>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- Settings modal -->
+    <div id="riko-settings-backdrop" class="riko-settings-backdrop" hidden></div>
+    <div id="riko-settings-modal" class="riko-settings-modal" aria-hidden="true">
+      <div class="riko-settings-header">
+        <div>
+          <div class="riko-settings-title">Settings</div>
+          <div class="riko-settings-subtitle">Riko preferences • Local & Private</div>
+        </div>
+        <button id="riko-settings-close" class="riko-icon-btn" title="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="riko-settings-body">
+        <input id="riko-settings-search" class="riko-settings-search" type="text" placeholder="Search settings..." autocomplete="off" />
+        <div id="riko-settings-status" class="riko-settings-status" aria-live="polite"></div>
+
+        <ul class="nav nav-tabs riko-settings-tabs" id="rikoSettingsTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-general" data-bs-toggle="tab" data-bs-target="#pane-general" type="button" role="tab">General</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-ai" data-bs-toggle="tab" data-bs-target="#pane-ai" type="button" role="tab">AI</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-lang" data-bs-toggle="tab" data-bs-target="#pane-lang" type="button" role="tab">Language</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-voice" data-bs-toggle="tab" data-bs-target="#pane-voice" type="button" role="tab">Voice & Mic</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-chat" data-bs-toggle="tab" data-bs-target="#pane-chat" type="button" role="tab">Chat & Memory</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-weather" data-bs-toggle="tab" data-bs-target="#pane-weather" type="button" role="tab">Weather</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-auto" data-bs-toggle="tab" data-bs-target="#pane-auto" type="button" role="tab">Automation</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-appearance" data-bs-toggle="tab" data-bs-target="#pane-appearance" type="button" role="tab">Appearance</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-hood" data-bs-toggle="tab" data-bs-target="#pane-hood" type="button" role="tab">Riko Hood</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-perf" data-bs-toggle="tab" data-bs-target="#pane-perf" type="button" role="tab">Performance</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-privacy" data-bs-toggle="tab" data-bs-target="#pane-privacy" type="button" role="tab">Privacy</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-dev" data-bs-toggle="tab" data-bs-target="#pane-dev" type="button" role="tab">Developer</button></li>
+        </ul>
+
+        <div class="tab-content riko-settings-tabcontent">
+          <!-- General -->
+          <div class="tab-pane fade show active" id="pane-general" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="start with windows"><span>Start Riko with Windows</span><input class="form-check-input" type="checkbox" data-section="general" data-key="start_with_windows" /></label>
+              <label class="riko-setting-row" data-opt="start minimized"><span>Start minimized</span><input class="form-check-input" type="checkbox" data-section="general" data-key="start_minimized" /></label>
+              <label class="riko-setting-row" data-opt="auto start voice"><span>Auto-start voice listener</span><input class="form-check-input" type="checkbox" data-section="general" data-key="auto_start_voice" /></label>
+              <label class="riko-setting-row" data-opt="auto load last chat"><span>Auto-load last chat</span><input class="form-check-input" type="checkbox" data-section="general" data-key="auto_load_last_chat" /></label>
+
+              <div class="riko-setting-row" data-opt="default mode"><span>Default mode</span>
+                <select class="form-select" data-section="general" data-key="default_mode">
+                  <option value="voice">Voice</option>
+                  <option value="text">Text</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+
+              <label class="riko-setting-row" data-opt="welcome message"><span>Show welcome message on startup</span><input class="form-check-input" type="checkbox" data-section="general" data-key="welcome_message" /></label>
+            </div>
+          </div>
+
+          <!-- AI Provider -->
+          <div class="tab-pane fade" id="pane-ai" role="tabpanel">
+            <div class="riko-settings-grid">
+              <div class="riko-setting-row" data-opt="provider"><span>AI provider</span>
+                <select class="form-select" data-section="ai" data-key="provider">
+                  <option value="groq">Groq</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="openai_openrouter">OpenAI</option>
+                  <option value="openai_openrouter">OpenRouter</option>
+                  <option value="ollama">Ollama</option>
+                </select>
+              </div>
+
+              <div class="riko-setting-row" data-opt="model"><span>Default model</span>
+                <input class="form-control" type="text" data-section="ai" data-key="model" />
+              </div>
+
+              <div class="riko-setting-row" data-opt="api keys">
+                <span>Show API keys</span>
+                <label class="ms-auto form-check form-switch">
+                  <input id="riko-settings-api-keys-reveal" class="form-check-input" type="checkbox" />
+                </label>
+              </div>
+
+              <div class="riko-setting-row" data-opt="groq api key"><span>Groq API key</span><input class="form-control" data-sensitive="api" type="password" data-section="ai" data-key="api_keys" data-field="groq" /></div>
+              <div class="riko-setting-row" data-opt="gemini api key"><span>Gemini API key</span><input class="form-control" data-sensitive="api" type="password" data-section="ai" data-key="api_keys" data-field="gemini" /></div>
+              <div class="riko-setting-row" data-opt="openai api key"><span>OpenAI API key</span><input class="form-control" data-sensitive="api" type="password" data-section="ai" data-key="api_keys" data-field="openai" /></div>
+              <div class="riko-setting-row" data-opt="openrouter api key"><span>OpenRouter API key</span><input class="form-control" data-sensitive="api" type="password" data-section="ai" data-key="api_keys" data-field="openrouter" /></div>
+
+              <div class="riko-setting-actions">
+                <button id="riko-settings-test-ai" class="riko-primary-btn" type="button"><i class="bi bi-wifi"></i> Test AI connection</button>
+              </div>
+
+              <div class="riko-setting-row" data-opt="response mode"><span>Response mode</span>
+                <select class="form-select" data-section="ai" data-key="response_mode">
+                  <option value="fast">Fast</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="smart">Smart</option>
+                </select>
+              </div>
+
+              <div class="riko-setting-row" data-opt="temperature"><span>Temperature</span>
+                <input class="form-control" type="number" step="0.1" min="0" max="1" data-section="ai" data-key="temperature" data-type="number" />
+              </div>
+
+              <div class="riko-setting-row" data-opt="max tokens"><span>Max tokens</span>
+                <input class="form-control" type="number" min="1" data-section="ai" data-key="max_tokens" data-type="number" />
+              </div>
+
+              <label class="riko-setting-row" data-opt="local fallback"><span>Use local model fallback</span><input class="form-check-input" type="checkbox" data-section="ai" data-key="local_fallback" /></label>
+
+              <div class="riko-setting-row" data-opt="active provider"><span>Current active provider</span><div class="ms-auto text-muted" id="riko-settings-active-provider">—</div></div>
+            </div>
+          </div>
+
+          <!-- Language -->
+          <div class="tab-pane fade" id="pane-lang" role="tabpanel">
+            <div class="riko-settings-grid">
+              <div class="riko-setting-row" data-opt="response language"><span>Response language</span>
+                <select class="form-select" data-section="language" data-key="response_language">
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Hinglish">Hinglish</option>
+                </select>
+              </div>
+              <label class="riko-setting-row" data-opt="always english"><span>Always reply in English</span><input class="form-check-input" type="checkbox" data-section="language" data-key="always_english" /></label>
+              <label class="riko-setting-row" data-opt="understand hinglish"><span>Understand Hinglish/Hindi but reply in English</span><input class="form-check-input" type="checkbox" data-section="language" data-key="understand_hinglish_reply_english" /></label>
+              <div class="riko-setting-row" data-opt="voice language"><span>Voice language</span>
+                <select class="form-select" data-section="language" data-key="voice_language">
+                  <option value="en-IN">English India</option>
+                  <option value="en-US">English US</option>
+                  <option value="hi-IN">Hindi India</option>
+                </select>
+              </div>
+              <label class="riko-setting-row" data-opt="translation mode"><span>Translation mode</span><input class="form-check-input" type="checkbox" data-section="language" data-key="translation_mode" /></label>
+            </div>
+          </div>
+
+          <!-- Voice & Mic -->
+          <div class="tab-pane fade" id="pane-voice" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="voice enabled"><span>Voice reply</span><input class="form-check-input" type="checkbox" data-section="voice" data-key="enabled" /></label>
+
+              <div class="riko-setting-row" data-opt="tts provider"><span>TTS provider</span>
+                <select class="form-select" data-section="voice" data-key="tts_provider">
+                  <option value="system">system</option>
+                  <option value="gTTS">gTTS</option>
+                  <option value="groq">Groq TTS</option>
+                </select>
+              </div>
+
+              <div class="riko-setting-row" data-opt="speed"><span>Voice speed</span><input class="form-control" type="number" step="0.1" min="0.5" max="2" data-section="voice" data-key="speed" data-type="number" /></div>
+              <div class="riko-setting-row" data-opt="pitch"><span>Voice pitch</span><input class="form-control" type="number" step="0.1" min="0.5" max="2" data-section="voice" data-key="pitch" data-type="number" /></div>
+              <div class="riko-setting-row" data-opt="volume"><span>Voice volume</span><input class="form-control" type="number" step="0.1" min="0" max="1" data-section="voice" data-key="volume" data-type="number" /></div>
+
+              <div class="riko-setting-row" data-opt="gender"><span>Voice gender</span>
+                <select class="form-select" data-section="voice" data-key="voice_gender">
+                  <option value="default">Default</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+
+              <label class="riko-setting-row" data-opt="wake word"><span>Wake word enable</span><input class="form-check-input" type="checkbox" data-section="voice" data-key="wake_word_enabled" /></label>
+              <div class="riko-setting-row" data-opt="wake word text"><span>Wake word</span><input class="form-control" type="text" data-section="voice" data-key="wake_word" /></div>
+
+              <div class="riko-setting-row" data-opt="mic sensitivity"><span>Mic sensitivity</span><input class="form-control" type="number" step="0.1" min="0" max="1" data-section="voice" data-key="mic_sensitivity" data-type="number" /></div>
+              <div class="riko-setting-row" data-opt="listening timeout"><span>Listening timeout (sec)</span><input class="form-control" type="number" min="1" data-section="voice" data-key="listening_timeout" data-type="number" /></div>
+
+              <div class="riko-setting-actions">
+                <button id="riko-settings-test-mic" class="riko-primary-btn" type="button"><i class="bi bi-mic"></i> Test microphone</button>
+                <button id="riko-settings-test-tts" class="riko-primary-btn" type="button"><i class="bi bi-volume-up"></i> Test TTS</button>
+              </div>
+
+              <button id="riko-settings-stop-speaking" class="riko-primary-btn" type="button"><i class="bi bi-stop-btn"></i> Stop speaking</button>
+            </div>
+          </div>
+
+          <!-- Chat & Memory -->
+          <div class="tab-pane fade" id="pane-chat" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="save history"><span>Save chat history</span><input class="form-check-input" type="checkbox" data-section="chat" data-key="save_history" /></label>
+              <label class="riko-setting-row" data-opt="continue last chat"><span>Continue last chat on startup</span><input class="form-check-input" type="checkbox" data-section="chat" data-key="continue_last_chat" /></label>
+
+              <div class="riko-setting-row" data-opt="context messages"><span>Context messages</span>
+                <select class="form-select" data-section="chat" data-key="context_messages">
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+
+              <div class="riko-setting-row" data-opt="new chat behavior"><span>New chat behavior</span>
+                <select class="form-select" data-section="chat" data-key="new_chat_behavior">
+                  <option value="manual">Manual</option>
+                  <option value="new_chat_on_startup">New chat on startup</option>
+                  <option value="continue_last">Continue last chat</option>
+                </select>
+              </div>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not implemented yet">Clear all chat history</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not implemented yet">Export chat history</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not implemented yet">Import chat history</button>
+              </div>
+
+              <label class="riko-setting-row" data-opt="memory enabled"><span>Memory enable</span><input class="form-check-input" type="checkbox" data-section="chat" data-key="memory_enabled" /></label>
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not implemented yet">Clear memory</button>
+              </div>
+              <label class="riko-setting-row" data-opt="incognito"><span>Incognito chat mode</span><input class="form-check-input" type="checkbox" data-section="chat" data-key="incognito_mode" /></label>
+            </div>
+          </div>
+
+          <!-- Weather -->
+          <div class="tab-pane fade" id="pane-weather" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="auto location"><span>Auto-detect location</span><input class="form-check-input" type="checkbox" data-section="weather" data-key="auto_location" /></label>
+              <div class="riko-setting-row" data-opt="default city"><span>Default city</span><input class="form-control" type="text" data-section="weather" data-key="default_city" /></div>
+              <div class="riko-setting-row" data-opt="unit"><span>Weather unit</span>
+                <select class="form-select" data-section="weather" data-key="unit">
+                  <option value="Celsius">Celsius</option>
+                  <option value="Fahrenheit">Fahrenheit</option>
+                </select>
+              </div>
+              <div class="riko-setting-row" data-opt="provider"><span>Weather provider</span>
+                <select class="form-select" data-section="weather" data-key="provider">
+                  <option value="open-meteo">Open-Meteo</option>
+                </select>
+              </div>
+              <label class="riko-setting-row" data-opt="ask before location"><span>Ask before using location</span><input class="form-check-input" type="checkbox" data-section="weather" data-key="ask_before_location" /></label>
+              <div class="riko-setting-actions">
+                <button id="riko-settings-test-weather" class="riko-primary-btn" type="button"><i class="bi bi-cloud-sun"></i> Test weather</button>
+              </div>
+              <label class="riko-setting-row" data-opt="show location used"><span>Show location used for weather</span><input class="form-check-input" type="checkbox" data-section="weather" data-key="show_location_used" /></label>
+            </div>
+          </div>
+
+          <!-- Automation -->
+          <div class="tab-pane fade" id="pane-auto" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="allow apps"><span>Allow opening apps</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_open_apps" /></label>
+              <label class="riko-setting-row" data-opt="allow websites"><span>Allow opening websites</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_open_websites" /></label>
+              <label class="riko-setting-row" data-opt="youtube"><span>Allow YouTube automation</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_youtube" /></label>
+              <label class="riko-setting-row" data-opt="whatsapp"><span>Allow WhatsApp automation</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_whatsapp" /></label>
+              <label class="riko-setting-row" data-opt="file operations"><span>Allow file operations</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_file_operations" /></label>
+              <label class="riko-setting-row" data-opt="system commands"><span>Allow system commands</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="allow_system_commands" /></label>
+              <label class="riko-setting-row" data-opt="confirm risky"><span>Ask confirmation before risky actions</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="confirm_risky_actions" /></label>
+              <label class="riko-setting-row" data-opt="block while speaking"><span>Block automation while Riko is speaking</span><input class="form-check-input" type="checkbox" data-section="automation" data-key="block_while_speaking" /></label>
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Emergency stop automation</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="tab-pane fade" id="pane-appearance" role="tabpanel">
+            <div class="riko-settings-grid">
+              <div class="riko-setting-row" data-opt="theme"><span>Theme</span>
+                <select class="form-select" data-section="appearance" data-key="theme">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="system">System</option>
+                </select>
+              </div>
+              <div class="riko-setting-row" data-opt="accent"><span>Accent color</span><input class="form-control form-control-color" type="color" data-section="appearance" data-key="accent_color" /></div>
+              <div class="riko-setting-row" data-opt="font size"><span>Font size</span>
+                <select class="form-select" data-section="appearance" data-key="font_size">
+                  <option value="small">Small</option>
+                  <option value="medium">Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div class="riko-setting-row" data-opt="response box size"><span>Response box size</span>
+                <select class="form-select" data-section="appearance" data-key="response_box_size">
+                  <option value="compact">Compact</option>
+                  <option value="normal">Normal</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div class="riko-setting-row" data-opt="siriwave style"><span>SiriWave style</span>
+                <select class="form-select" data-section="appearance" data-key="siriwave_style">
+                  <option value="default">default</option>
+                </select>
+              </div>
+              <label class="riko-setting-row" data-opt="animations"><span>Show/hide animations</span><input class="form-check-input" type="checkbox" data-section="appearance" data-key="animations" /></label>
+              <label class="riko-setting-row" data-opt="compact mode"><span>Compact mode</span><input class="form-check-input" type="checkbox" data-section="appearance" data-key="compact_mode" /></label>
+              <label class="riko-setting-row" data-opt="show response card"><span>Show/hide response card</span><input class="form-check-input" type="checkbox" data-section="appearance" data-key="show_response_card" /></label>
+              <label class="riko-setting-row" data-opt="show riko hood"><span>Show/hide Riko Hood</span><input class="form-check-input" type="checkbox" data-section="appearance" data-key="show_riko_hood" /></label>
+            </div>
+          </div>
+
+          <!-- Riko Hood -->
+          <div class="tab-pane fade" id="pane-hood" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="show cpu"><span>Show CPU usage</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_cpu" /></label>
+              <label class="riko-setting-row" data-opt="show ram"><span>Show RAM usage</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_ram" /></label>
+              <label class="riko-setting-row" data-opt="show disk"><span>Show Disk usage</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_disk" /></label>
+              <label class="riko-setting-row" data-opt="show battery"><span>Show Battery status</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_battery" /></label>
+              <label class="riko-setting-row" data-opt="show network"><span>Show Network speed</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_network" /></label>
+              <label class="riko-setting-row" data-opt="show provider"><span>Show active AI provider</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_provider" /></label>
+              <label class="riko-setting-row" data-opt="show current chat"><span>Show current chat name</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_current_chat" /></label>
+              <label class="riko-setting-row" data-opt="show activity feed"><span>Show system activity feed</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="show_activity_feed" /></label>
+              <label class="riko-setting-row" data-opt="auto open hood"><span>Auto-open Riko Hood on startup</span><input class="form-check-input" type="checkbox" data-section="riko_hood" data-key="auto_open" /></label>
+              <div class="riko-setting-row" data-opt="refresh interval"><span>Refresh interval</span>
+                <select class="form-select" data-section="riko_hood" data-key="refresh_interval">
+                  <option value="1">1 sec</option>
+                  <option value="3">3 sec</option>
+                  <option value="5">5 sec</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance -->
+          <div class="tab-pane fade" id="pane-perf" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="fast response"><span>Fast response mode</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="fast_response_mode" /></label>
+              <label class="riko-setting-row" data-opt="disable animations low end"><span>Disable animations for low-end PC</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="disable_animations_low_end" /></label>
+              <label class="riko-setting-row" data-opt="limit chat context"><span>Limit chat history context</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="limit_chat_context" /></label>
+              <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Clear cache</button>
+              <label class="riko-setting-row" data-opt="auto clean temp"><span>Auto-clean temporary files</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="auto_clean_temp" /></label>
+              <label class="riko-setting-row" data-opt="online only"><span>Use online AI only</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="online_ai_only" /></label>
+              <label class="riko-setting-row" data-opt="local only"><span>Use local AI only</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="local_ai_only" /></label>
+              <div class="riko-setting-row" data-opt="ai timeout"><span>AI timeout (sec)</span><input class="form-control" type="number" min="1" data-section="performance" data-key="ai_timeout" data-type="number" /></div>
+              <label class="riko-setting-row" data-opt="retry failed"><span>Retry failed AI request</span><input class="form-check-input" type="checkbox" data-section="performance" data-key="retry_failed_request" /></label>
+            </div>
+          </div>
+
+          <!-- Privacy -->
+          <div class="tab-pane fade" id="pane-privacy" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="app lock"><span>App lock password</span><input class="form-check-input" type="checkbox" data-section="privacy" data-key="app_lock_enabled" /></label>
+              <div class="riko-setting-row" data-opt="app lock hash"><span>App lock password</span><input class="form-control" type="password" disabled value="" /></div>
+              <div class="riko-setting-row" data-opt="hide api keys"><span>Hide API keys by default</span><input class="form-check-input" type="checkbox" data-section="privacy" data-key="hide_api_keys" /></div>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Clear saved API keys</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Clear local data</button>
+              </div>
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Clear chat history</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Clear memory</button>
+              </div>
+              <label class="riko-setting-row" data-opt="incognito"><span>Incognito mode</span><input class="form-check-input" type="checkbox" data-section="privacy" data-key="incognito_mode" /></label>
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Backup settings</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Restore settings</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Developer -->
+          <div class="tab-pane fade" id="pane-dev" role="tabpanel">
+            <div class="riko-settings-grid">
+              <label class="riko-setting-row" data-opt="debug mode"><span>Debug mode</span><input class="form-check-input" type="checkbox" data-section="developer" data-key="debug_mode" /></label>
+              <label class="riko-setting-row" data-opt="show logs"><span>Show logs</span><input class="form-check-input" type="checkbox" data-section="developer" data-key="show_logs" /></label>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Open logs folder</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Test backend connection</button>
+              </div>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" id="riko-settings-test-ai-2"><i class="bi bi-cpu"></i> Test AI provider</button>
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Test Eel connection</button>
+              </div>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" id="riko-settings-test-mic-2">Test microphone</button>
+                <button class="riko-primary-btn" type="button" id="riko-settings-test-tts-2">Test TTS</button>
+                <button class="riko-primary-btn" type="button" id="riko-settings-test-weather-2">Test weather API</button>
+              </div>
+
+              <div class="riko-setting-actions">
+                <button class="riko-primary-btn" type="button" disabled title="Not wired yet">Show current settings JSON</button>
+                <button class="riko-primary-btn" type="button" id="riko-settings-reset"><i class="bi bi-arrow-counterclockwise"></i> Reset settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="riko-settings-footer">
+          <div class="riko-settings-hint">Tip: API keys are hidden by default. Settings are stored in <code>backend/database/settings.json</code>.</div>
+          <div>
+            <button class="riko-primary-btn" type="button" id="riko-settings-reset-2"><i class="bi bi-arrow-counterclockwise"></i> Reset Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+    <section id="Oval" class="mb-4" >
+
+  <div class="row">
+      <div class="col-md-1"></div>
+
+      <div class="col-md-10">    
+        <div
+          class="d-flex justify-content-center align-items-center position-relative riko-hood-stage"
+          style="height:80vh;"
+        >
+
+          <!-- Futuristic low-opacity neural HUD background -->
+          <canvas id="riko-neural-bg" class="riko-neural-bg" aria-hidden="true"></canvas>
+
+          <!-- Main Rikohood visual kept in the center -->
+          <canvas id="canvasOne" width="700" height="420"></canvas>
+
+          <!-- Original center Rikohood ring visual restored to center -->
+          <div id="RikoHood" class="square" aria-hidden="true">
+            <span class="circle"></span>
+            <span class="circle"></span>
+            <span class="circle"></span>
+          </div>
+
+          <!-- Soft center label only; does not block chat/input -->
+          <div id="riko-core" class="riko-core" aria-hidden="true">
+            <div class="riko-core-rings"></div>
+            <div class="riko-core-orbit"></div>
+            <div class="riko-core-label">RIKO CORE</div>
+          </div>
+        </div>
+        <h4 class="text-light text text-center tlt">Ask Me Anything</h4>
+
+<div class="col-md-12 mt-4 pt-4">
+<div class="text-left">
+      <div id="TextInput"class="d-flex">
+      <button id="imageUploadBtn" class="image-upload-btn" title="Upload image">+</button>
+      <input id="imageUploadInput" type="file" accept="image/*" hidden />
+      <input type="text" id="chatbox" name="chatbox" placeholder="Ask Riko anything..." class="input-field" />
+
+      <div id="imagePreviewCard" class="image-preview-card" hidden>
+        <div class="image-preview-left">
+          <img id="imagePreviewThumb" class="image-preview-thumb" alt="Selected image preview" />
+        </div>
+        <div class="image-preview-right">
+          <div id="imagePreviewName" class="image-preview-name"></div>
+          <button id="removeImageBtn" class="image-preview-remove" title="Remove image">✕</button>
+        </div>
+      </div>
+      <button id="MicBtn" class="glow-on-hover">
+        <i class="bi bi-mic"></i></button>
+      <button id="SendBtn" class="glow-on-hover" hidden>
+        <i class="bi bi-send"></i></button>
+      <button id="ChatBtn" class="glow-on-hover">
+        <i class="bi bi-chat-right-text"></i></button>
+      <button id="SettingBtn" class="glow-on-hover">
+        <i class="bi bi-gear"></i></button>
+
+    </div>
+  </div>
+</div>
+
+      </div>
+
+      <div class="col-md-1"></div>
+  </div>
+    </section>
+
+
+
+
+
+
+    <div id="siriWave" class="mb-4" hidden>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+              <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+            <div class="position-relative">
+              <p class="text-start text-light mb-4 siri-message">I am listening</p>
+              <div id="siri-container"></div>
+
+              <div id="riko-response-card" class="riko-response-card" hidden>
+                <div id="riko-thinking" class="riko-thinking">
+                  <span>Riko is thinking</span><span id="riko-thinking-dots" class="riko-thinking-dots">...</span>
+                </div>
+                <div id="riko-response-text" class="riko-response-text"></div>
+              </div>
+
+              <div id="chat-canvas-body" class="chat-container mt-4"></div>
+              <div class="position-absolute top-0 end-0 mt-2 me-3">
+
+                <button id="CrossBtn" class="glow-on-hover" title="Close">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+                <button id="RetryBtn" class="glow-on-hover" title="Retry Listening">
+                  <i class="bi bi-arrow-clockwise"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- Bootstrap -->
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+></script>
+
+<!--  script tag -->
+
+<script src="conversations.js"></script>
+<script src="controller.js"></script>
+<script src="settings.js"></script>
+<script src="main.js"></script>
+
+
+</body>
+</html>
+
+
+
+

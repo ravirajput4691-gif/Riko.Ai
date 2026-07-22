@@ -1,0 +1,1 @@
+"""Riko laptop automation package."""

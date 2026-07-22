@@ -1,0 +1,112 @@
+{
+  "general": {
+    "start_with_windows": true,
+    "start_minimized": false,
+    "auto_start_voice": true,
+    "auto_load_last_chat": true,
+    "default_mode": "both",
+    "welcome_message": true
+  },
+  "ai": {
+    "provider": "groq",
+    "model": "",
+    "api_keys": {
+      "groq": "",
+      "gemini": "",
+      "openai": "",
+      "openrouter": ""
+    },
+    "response_mode": "smart",
+    "temperature": 0.7,
+    "max_tokens": 1024,
+    "local_fallback": true
+  },
+  "language": {
+    "response_language": "Hindi",
+    "always_english": true,
+    "understand_hinglish_reply_english": true,
+    "voice_language": "en-IN",
+    "translation_mode": false
+  },
+  "voice": {
+    "enabled": true,
+    "tts_provider": "system",
+    "speed": 2,
+    "pitch": 1.0,
+    "volume": 1.0,
+    "voice_gender": "default",
+    "wake_word_enabled": true,
+    "wake_word": "Riko",
+    "mic_sensitivity": 0.5,
+    "listening_timeout": 10
+  },
+  "chat": {
+    "save_history": true,
+    "continue_last_chat": true,
+    "context_messages": 12,
+    "new_chat_behavior": "continue_last",
+    "memory_enabled": true,
+    "incognito_mode": false
+  },
+  "weather": {
+    "auto_location": true,
+    "default_city": "Kanpur",
+    "unit": "Celsius",
+    "provider": "open-meteo",
+    "ask_before_location": false,
+    "show_location_used": true
+  },
+  "automation": {
+    "allow_open_apps": true,
+    "allow_open_websites": true,
+    "allow_youtube": true,
+    "allow_whatsapp": true,
+    "allow_file_operations": false,
+    "allow_system_commands": false,
+    "confirm_risky_actions": true,
+    "block_while_speaking": false
+  },
+  "appearance": {
+    "theme": "dark",
+    "accent_color": "#7c3aed",
+    "font_size": "medium",
+    "response_box_size": "normal",
+    "siriwave_style": "default",
+    "animations": true,
+    "compact_mode": false,
+    "show_response_card": true,
+    "show_riko_hood": true
+  },
+  "riko_hood": {
+    "show_cpu": true,
+    "show_ram": true,
+    "show_disk": true,
+    "show_battery": true,
+    "show_network": true,
+    "show_provider": true,
+    "show_current_chat": true,
+    "show_activity_feed": true,
+    "auto_open": false,
+    "refresh_interval": 3
+  },
+  "performance": {
+    "fast_response_mode": true,
+    "disable_animations_low_end": false,
+    "limit_chat_context": true,
+    "auto_clean_temp": false,
+    "online_ai_only": false,
+    "local_ai_only": false,
+    "ai_timeout": 60,
+    "retry_failed_request": true
+  },
+  "privacy": {
+    "app_lock_enabled": false,
+    "app_lock_hash": "",
+    "hide_api_keys": true,
+    "incognito_mode": false
+  },
+  "developer": {
+    "debug_mode": false,
+    "show_logs": false
+  }
+}

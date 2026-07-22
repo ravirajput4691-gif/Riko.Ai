@@ -1,0 +1,12 @@
+SpeechRecognition
+fastapi
+ollama
+pydantic
+pyttsx3
+requests
+uvicorn
+
+# Note: pvporcupine was listed here but is never imported anywhere in the
+# code - wakeword.py actually uses SpeechRecognition for wake-word detection,
+# not Porcupine. Removed since it also requires a separate Picovoice account
+# and access key to function at all.

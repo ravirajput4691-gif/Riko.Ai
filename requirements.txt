@@ -1,0 +1,48 @@
+# Core app (Eel UI + voice + AI providers)
+eel
+SpeechRecognition
+pyaudio
+pyttsx3
+requests
+python-dotenv
+
+# AI providers (provider_manager.py tries these in order, then falls back to Ollama)
+groq
+google-generativeai
+openai
+ollama
+
+# Local FastAPI backend (backend/Ollama)
+fastapi
+uvicorn
+pydantic
+
+# Text-to-speech (English only).
+# Primary: Microsoft Edge Neural TTS — natural, free, needs internet.
+#   Default voice: en-IN-NeerjaNeural. Override via RIKO_ENGLISH_VOICE in .env.
+# Backup: pyttsx3 (listed above) — fully offline, used automatically if
+#   edge-tts is unavailable or there's no internet connection.
+edge-tts
+
+# Laptop automation features
+pygame
+pyautogui
+pygetwindow
+pywin32
+psutil
+send2trash
+
+# Optional: only needed for the "read screen" / OCR command.
+# Also requires installing Tesseract OCR itself and adding it to PATH.
+pytesseract
+
+# ---------------------------------------------------------------------------
+# Removed packages that were listed here but never imported anywhere in the
+# codebase (mediapipe, chromadb, opencv-python, pandas, faster-whisper,
+# selenium, webdriver-manager, GPUtil, speedtest-cli, python-docx, openpyxl,
+# fpdf, PyPDF2, sounddevice, watchdog, numpy, keyboard, pyperclip, pywinauto).
+# These were multi-hundred-MB installs (mediapipe, chromadb, opencv-python,
+# pandas alone are 1GB+ combined) that did nothing but slow down and risk
+# breaking `pip install -r requirements.txt`. If you build a feature that
+# needs one of these later, just add it back.
+# ---------------------------------------------------------------------------

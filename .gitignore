@@ -1,0 +1,27 @@
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Personal contacts (real phone numbers) - keep local only
+backend/contacts_local.py
+
+# Virtual environments
+/envRiko
+/envriko
+.venv
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs / runtime data
+backend/Ollama/logs/*.log
+backend/database/*.db
+backend/database/*.jsonl
+backend/Ollama/database/*.db
+
+# Generated TTS audio files (created at runtime by edge-tts)
+tmp_tts/

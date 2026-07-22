@@ -1,0 +1,1377 @@
+body {
+  background-color: black;
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+.chat-container {
+  max-height: 200px;
+  overflow-y: auto;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.sender_message {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  border-radius: 15px;
+  margin-left: auto;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.receiver_message {
+  background: #6c757d;
+  color: white;
+  padding: 10px;
+  border-radius: 15px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.square{
+    width :400px;
+    height :400px;
+    position:relative;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.square span:nth-child(1){
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#6b72ff00 50%, #000dff3b 50%);
+    box-shadow: 0 0 50px rgb(25,25,255),inset 0 0 50px rgb(25,25,255);
+    border-radius:30% 60% 63% 37%/40% 45% 58% 60%;
+    transition:0.4s;
+    cursor: pointer;
+    animation: animate1 6s infinite linear;
+}
+
+.square span:nth-child(2){
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#6b72ff00 50%, #000dff3b 50%);
+    box-shadow: 0 0 50px rgb(25,25,255),inset 0 0 50px rgb(25,25,255);
+    border-radius:30% 60% 63% 37%/40% 45% 58% 60%;
+    transition:0.4s;
+    cursor: pointer;
+    animation: animate2 4s infinite linear;
+}
+
+.square span:nth-child(3){
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#6b72ff00 50%, #000dff3b 50%);
+    box-shadow: 0 0 50px rgb(25,25,255),inset 0 0 50px rgb(25,25,255);
+    border-radius:30% 60% 63% 37%/40% 45% 58% 60%;
+    transition:0.4s;
+    cursor: pointer;
+    animation: animate3 8s infinite linear;
+}
+
+@keyframes animate1 {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes animate2 {
+    0% {
+        transform: rotate(90deg);
+    }
+    100% {
+        transform: rotate(270deg);
+    }
+}
+
+@keyframes animate3 {
+    0% {
+        transform: rotate(180deg);
+    }
+    100% {
+        transform: rotate(180deg);
+    }
+}
+
+#canvasOne {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+#RikoHood {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* Textillate text styling */
+.tlt {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: 20px;
+  position: relative;
+  z-index: 10;
+  text-shadow: 0 0 10px rgba(100, 100, 255, 0.8);
+}
+
+.tlt .char {
+  display: inline-block;
+}
+
+.siri-message {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 1);
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* ----------------------------- */
+/* Assistant response card      */
+/* ----------------------------- */
+
+.riko-response-card {
+  width: 80%;
+  max-width: 900px;
+  background: #f7f7f8;
+  color: #1a1a1a;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: 16px 18px;
+  margin: 18px auto 0;
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.45;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.riko-fade-in {
+  animation: rikoFadeIn 260ms ease both;
+}
+
+@keyframes rikoFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.riko-thinking {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  color: #3b3b3b;
+  letter-spacing: 0.1px;
+}
+
+.riko-thinking-dots {
+  min-width: 22px;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  color: #6b6b6b;
+}
+
+.riko-response-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1a1a1a;
+}
+
+#TextInput {
+    background-color: #181818a8;
+    border-color: blue;
+    box-shadow: 0 0 20px rgb(255, 0, 0),
+      inset 0 0 0px rgb(255, 140, 0);
+    border-radius: 8px;
+    color: white;
+    padding: 3px 0px 3px 10px;
+    margin: 0px 10%;
+    justify-content: flex-start !important;
+    gap: 10px;
+  }
+
+.image-upload-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 28px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  flex-shrink: 0;
+}
+
+.image-upload-btn:hover {
+  background: rgba(255,255,255,0.22);
+  transform: scale(1.05);
+}
+
+.image-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 6px 10px;
+  color: white;
+  z-index: 9999;
+  flex-shrink: 0;
+}
+
+.image-preview-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.image-preview-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-preview-name {
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+}
+
+.image-preview-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.image-preview-remove:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.input-field {
+    background-color: transparent;
+    border: none;
+    width: 95%;
+    outline: none;
+    color: white;
+    font-family: cursive;
+  }
+
+.glow-on-hover {
+    width: 35px;
+    height: 35px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+    padding: 0px;
+    margin-left: 10px;
+  }
+
+.glow-on-hover:before {
+    content: '';
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+    border-radius: 10px;
+  }
+
+.glow-on-hover:active {
+    color: #181818a8
+  }
+
+.glow-on-hover:active:after {
+    background: transparent;
+  }
+
+.glow-on-hover:hover:before {
+    opacity: 1;
+  }
+
+.glow-on-hover:after {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+  }
+
+@keyframes glowing {
+    0% {
+      background-position: 0 0;
+    }
+
+    50% {
+      background-position: 400% 0;
+    }
+
+    100% {
+      background-position: 0 0;
+    }
+  }
+
+/* ----------------------------- */
+/* Premium AI Sidebar (Glass)    */
+/* ----------------------------- */
+
+:root {
+  --riko-bg: rgba(10, 12, 20, 0.72);
+  --riko-border: rgba(255, 255, 255, 0.12);
+  --riko-glow: rgba(112, 124, 255, 0.45);
+  --riko-text: rgba(255, 255, 255, 0.92);
+  --riko-muted: rgba(255, 255, 255, 0.62);
+  --riko-accent: #6f7cff;
+  --riko-accent2: #00ffd5;
+}
+
+.riko-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 2000;
+}
+
+.riko-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.riko-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: min(390px, 86vw);
+  z-index: 2100;
+
+  transform: translate3d(-102%, 0, 0);
+  opacity: 0;
+
+  transition: transform 260ms cubic-bezier(.2,.9,.2,1), opacity 240ms ease;
+
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border-right: 1px solid var(--riko-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 18px 0 80px rgba(0,0,0,0.55), 0 0 60px rgba(111,124,255,0.12);
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  overflow: hidden;
+}
+
+.riko-sidebar.is-open {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.riko-sidebar-header {
+  padding: 18px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.riko-sidebar-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.riko-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, rgba(0,255,213,0.25), transparent 55%),
+              rgba(111,124,255,0.12);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 0 18px rgba(111,124,255,0.18);
+  font-size: 16px;
+}
+
+.riko-brand-title {
+  color: var(--riko-text);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-size: 14px;
+}
+
+.riko-brand-subtitle {
+  color: var(--riko-muted);
+  font-size: 12px;
+}
+
+.riko-icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.18);
+  color: rgba(255,255,255,0.9);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.riko-icon-btn:hover {
+  transform: scale(1.05);
+  border-color: rgba(111,124,255,0.35);
+  background: rgba(111,124,255,0.12);
+}
+
+.riko-sidebar-tools {
+  padding: 0 16px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.riko-search {
+  width: 100%;
+  height: 38px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  outline: none;
+  color: var(--riko-text);
+  background: rgba(0,0,0,0.20);
+  padding: 0 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.riko-search:focus {
+  border-color: rgba(111,124,255,0.55);
+  box-shadow: 0 0 0 4px rgba(111,124,255,0.14);
+}
+
+.riko-primary-btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: linear-gradient(135deg, rgba(111,124,255,0.22), rgba(0,255,213,0.10));
+  color: rgba(255,255,255,0.95);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease;
+}
+
+.riko-primary-btn:hover {
+  transform: scale(1.03);
+  border-color: rgba(111,124,255,0.55);
+  filter: saturate(1.1);
+}
+
+.riko-transcript-shell {
+  padding: 0 12px;
+}
+
+.riko-transcript-scroll {
+  height: 28vh;
+  min-height: 180px;
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  padding: 12px;
+  scroll-behavior: smooth;
+}
+
+.riko-transcript-empty {
+  color: var(--riko-muted);
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.riko-transcript-empty-title {
+  color: rgba(255,255,255,0.86);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.riko-msg {
+  margin-bottom: 10px;
+  border-radius: 16px;
+  padding: 10px 10px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.18);
+}
+
+.riko-msg-user {
+  background: linear-gradient(135deg, rgba(0,123,255,0.18), rgba(0,0,0,0.12));
+  border-color: rgba(0,123,255,0.22);
+}
+
+.riko-msg-assistant {
+  background: linear-gradient(135deg, rgba(111,124,255,0.18), rgba(0,0,0,0.12));
+  border-color: rgba(111,124,255,0.22);
+}
+
+.riko-msg-meta {
+  font-size: 12px;
+  color: var(--riko-muted);
+  margin-bottom: 6px;
+}
+
+.riko-msg-content {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--riko-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.riko-conv-list-wrap {
+  padding: 10px 12px 16px;
+}
+
+.riko-list-title {
+  color: rgba(255,255,255,0.78);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+  margin: 8px 4px 10px;
+}
+
+.riko-conv-list {
+  max-height: 42vh;
+  min-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.riko-conv-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 10px;
+  align-items: center;
+
+  text-align: left;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.14);
+  color: var(--riko-text);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.riko-conv-item:hover {
+  transform: translateZ(0) scale(1.01);
+  border-color: rgba(111,124,255,0.30);
+  background: rgba(111,124,255,0.10);
+}
+
+.riko-conv-item.is-active {
+  border-color: rgba(111,124,255,0.60);
+  background: linear-gradient(135deg, rgba(111,124,255,0.22), rgba(0,0,0,0.12));
+  box-shadow: 0 0 0 4px rgba(111,124,255,0.10);
+}
+
+.riko-conv-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: radial-gradient(circle at 35% 20%, rgba(0,255,213,0.20), transparent 55%), rgba(111,124,255,0.10);
+}
+
+.riko-conv-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.riko-conv-date {
+  color: var(--riko-muted);
+  font-size: 11.5px;
+}
+
+.riko-conv-preview {
+  color: rgba(255,255,255,0.80);
+  font-size: 12.5px;
+  margin-top: 6px;
+  line-height: 1.25;
+  grid-column: 2 / span 1;
+}
+
+.riko-conv-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.riko-conv-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.riko-conv-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.riko-action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.10);
+  color: rgba(255,255,255,0.88);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.riko-action-btn:hover {
+  transform: scale(1.06);
+  border-color: rgba(111,124,255,0.42);
+  background: rgba(111,124,255,0.12);
+}
+
+.riko-empty {
+  border-radius: 16px;
+  border: 1px dashed rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.10);
+  color: var(--riko-muted);
+  padding: 18px;
+  text-align: center;
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  body { overflow-y: auto; }
+
+  .riko-transcript-scroll {
+    height: 26vh;
+  }
+
+  .riko-conv-item {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .riko-conv-actions {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+/* =============================== */
+/* Futuristic AI HUD (NEW styles) */
+/* =============================== */
+
+/* Warning color helpers for AI Monitoring Panel (neon/glass). */
+.riko-hud-warn-cpu { color: rgba(255, 80, 80, 0.95) !important; text-shadow: 0 0 18px rgba(255, 60, 60, 0.25) !important; }
+.riko-hud-warn-ram { color: rgba(255, 170, 40, 0.95) !important; text-shadow: 0 0 18px rgba(255, 170, 40, 0.22) !important; }
+.riko-hud-warn-disk { color: rgba(255, 60, 255, 0.9) !important; text-shadow: 0 0 18px rgba(255, 0, 255, 0.2) !important; }
+.riko-hud-warn-battery { color: rgba(255, 200, 60, 0.95) !important; text-shadow: 0 0 18px rgba(255, 200, 60, 0.22) !important; }
+.riko-hud-warn-battery-crit { color: rgba(255, 60, 60, 1) !important; text-shadow: 0 0 22px rgba(255, 60, 60, 0.35) !important; }
+
+
+
+/* Neural background */
+.riko-hood-stage {
+  position: relative;
+}
+
+.riko-neural-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Put HUD above neural bg but below key visuals */
+.riko-core {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 55vw);
+  height: min(360px, 55vw);
+  pointer-events: none;
+}
+
+.riko-core-rings {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 213, 0.25);
+  box-shadow:
+    0 0 18px rgba(0, 255, 213, 0.20),
+    inset 0 0 18px rgba(111, 124, 255, 0.10);
+  animation: rikoCoreSpin 7s linear infinite;
+}
+
+.riko-core-orbit {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px solid rgba(111, 124, 255, 0.22);
+  box-shadow: 0 0 24px rgba(111, 124, 255, 0.18);
+}
+
+.riko-core-orbit::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 255, 213, 0.95);
+  transform: translateX(-50%);
+  box-shadow: 0 0 16px rgba(0,255,213,0.8);
+  animation: rikoOrbitPulse 1.6s ease-in-out infinite;
+}
+
+.riko-core-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  font-size: clamp(14px, 2.2vw, 22px);
+  color: rgba(255,255,255,0.82);
+  text-shadow: 0 0 18px rgba(0,255,213,0.25);
+  animation: rikoCoreGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes rikoCoreSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rikoOrbitPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(0.85); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+
+@keyframes rikoCoreGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(0,255,213,0.0)); }
+  50% { filter: drop-shadow(0 0 18px rgba(0,255,213,0.25)); }
+}
+
+/* HUD container */
+.riko-hud--dock {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.riko-hud-corner {
+  position: absolute;
+  width: min(560px, 34vw);
+}
+
+.riko-hud-corner--top-left {
+  top: 16px;
+  left: 16px;
+}
+
+.riko-hud-corner--top-right {
+  top: 16px;
+  right: 16px;
+}
+
+.riko-hud-corner--bottom-right {
+  bottom: 16px;
+  right: 16px;
+}
+
+.riko-hud-corner--bottom-left {
+  bottom: 16px;
+  left: 16px;
+}
+
+/* legacy (kept for compatibility if other pages reference it) */
+.riko-hud {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+
+.riko-hud-panel,
+.riko-hud-analytics,
+.riko-activity {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.12),
+    0 0 40px rgba(111,124,255,0.10);
+  border-radius: 18px;
+}
+
+.riko-hud-panel-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.riko-hud-analytics-header {
+  padding-bottom: 12px;
+}
+
+.riko-hud-title {
+  color: rgba(255,255,255,0.92);
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  font-size: 13px;
+}
+
+.riko-hud-subtitle {
+  margin-top: 3px;
+  color: rgba(255,255,255,0.62);
+  font-size: 11px;
+}
+
+.riko-status-list {
+  padding: 10px 16px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.riko-status-row {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.riko-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(0,255,213,0.35);
+  background: rgba(255,255,255,0.25);
+}
+
+.riko-dot-online { background: rgba(0,255,213,0.95); box-shadow: 0 0 18px rgba(0,255,213,0.7); }
+.riko-dot-standby { background: rgba(111,124,255,0.95); box-shadow: 0 0 18px rgba(111,124,255,0.65); }
+.riko-dot-ready { background: rgba(0,255,213,0.70); box-shadow: 0 0 18px rgba(0,255,213,0.45); }
+.riko-dot-checking { background: rgba(255,255,255,0.7); box-shadow: 0 0 18px rgba(255,255,255,0.25); animation: rikoDotBlink 1.2s ease-in-out infinite; }
+.riko-dot-ready2 { background: rgba(0,255,213,0.85); box-shadow: 0 0 18px rgba(0,255,213,0.55); }
+.riko-dot-synced { background: rgba(111,124,255,0.85); box-shadow: 0 0 18px rgba(111,124,255,0.55); }
+
+@keyframes rikoDotBlink {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.riko-status-key {
+  color: rgba(255,255,255,0.70);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.riko-status-val {
+  color: rgba(255,255,255,0.92);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* Analytics cards */
+.riko-analytics-grid {
+  padding: 14px 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.riko-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.18);
+  padding: 12px 12px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+
+.riko-card-wide {
+  grid-column: span 2;
+}
+
+.riko-card-label {
+  color: rgba(255,255,255,0.62);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.riko-card-value {
+  margin-top: 8px;
+  color: rgba(255,255,255,0.95);
+  font-size: 18px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  text-shadow: 0 0 16px rgba(0,255,213,0.14);
+}
+
+/* Activity feed */
+.riko-activity {
+  padding: 12px 0 14px;
+}
+
+.riko-activity-header {
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.riko-activity-title {
+  color: rgba(255,255,255,0.92);
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  font-size: 13px;
+}
+
+.riko-activity-feed {
+  padding: 12px 16px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: rgba(255,255,255,0.82);
+  font-size: 12px;
+  line-height: 1.55;
+  max-height: 160px;
+  overflow: hidden;
+}
+
+.riko-activity-line {
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .riko-hud {
+    top: 7%;
+    left: 4%;
+    width: min(520px, 92vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .riko-hud {
+    display: none; /* don’t crowd chat on small screens */
+  }
+
+  .riko-core {
+    width: 62vw;
+    height: 62vw;
+    top: 52%;
+  }
+
+  #canvasOne {
+    width: 90vw;
+    height: auto;
+  }
+}
+
+
+/* ===================================================== */
+/* Rikohood layout repair: side-corner HUD, clean center  */
+/* ===================================================== */
+body {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 75, 255, 0.18), transparent 34%),
+    radial-gradient(circle at 8% 24%, rgba(0, 255, 213, 0.10), transparent 28%),
+    radial-gradient(circle at 92% 24%, rgba(111, 124, 255, 0.12), transparent 30%),
+    #02040b;
+}
+
+.riko-hood-stage {
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Keep original Rikohood animation in the exact center, never in HUD corners. */
+#RikoHood.square {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#canvasOne {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.riko-neural-bg {
+  z-index: 0;
+  opacity: 0.28;
+}
+
+/* Make center core label subtle so it does not look like another panel above Rikohood. */
+.riko-core {
+  z-index: 3;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+
+.riko-core-label {
+  font-size: clamp(12px, 1.55vw, 18px);
+  opacity: 0.76;
+}
+
+/* Side HUD dock is outside the center layout and cannot capture clicks. */
+.riko-hud--dock {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 50;
+  pointer-events: none !important;
+}
+
+.riko-hud-corner {
+  position: fixed !important;
+  width: 280px !important;
+  max-width: 24vw !important;
+  pointer-events: none !important;
+}
+
+/* Side-corner placement: not stacked above the Rikohood center. */
+.riko-hud-corner--top-left {
+  top: 18vh !important;
+  left: 18px !important;
+}
+
+.riko-hud-corner--top-right {
+  top: 18vh !important;
+  right: 18px !important;
+}
+
+.riko-hud-corner--bottom-right {
+  right: 18px !important;
+  bottom: 26px !important;
+}
+
+.riko-hud-panel,
+.riko-hud-analytics,
+.riko-activity {
+  pointer-events: none;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(3, 12, 28, 0.82), rgba(4, 24, 44, 0.56)),
+    radial-gradient(circle at 18% 12%, rgba(0, 255, 213, 0.14), transparent 34%);
+  border: 1px solid rgba(0, 255, 213, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 18px 45px rgba(0,0,0,0.34),
+    0 0 28px rgba(0, 255, 213, 0.08);
+}
+
+.riko-hud-panel::before,
+.riko-hud-analytics::before,
+.riko-activity::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 213, 0.75), transparent);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.riko-hud-title,
+.riko-activity-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(220, 255, 255, 0.94);
+}
+
+.riko-status-list {
+  gap: 8px;
+}
+
+.riko-status-row {
+  min-height: 22px;
+}
+
+.riko-analytics-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.riko-card {
+  min-height: 62px;
+  padding: 10px;
+}
+
+.riko-card-value {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.riko-card-wide .riko-card-value {
+  font-size: 13px;
+}
+
+.riko-activity-feed {
+  max-height: 118px;
+}
+
+#TextInput,
+#chatbox,
+#MicBtn,
+#SendBtn,
+#ChatBtn,
+#SettingBtn,
+.riko-response-card {
+  position: relative;
+  z-index: 80;
+}
+
+/* ============================ */
+/* Settings modal (glass)     */
+/* ============================ */
+
+.riko-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 3000;
+}
+
+.riko-settings-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.99);
+  width: min(980px, 92vw);
+  height: min(82vh, 720px);
+  z-index: 3100;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.55);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 180ms ease;
+}
+
+.riko-settings-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.riko-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.riko-settings-title {
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  color: rgba(255,255,255,0.92);
+  font-size: 18px;
+}
+
+.riko-settings-subtitle {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.62);
+}
+
+.riko-settings-body {
+  padding: 14px 16px;
+  height: calc(100% - 110px);
+  overflow-y: auto;
+}
+
+.riko-settings-search {
+  width: 100%;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  outline: none;
+  color: rgba(255,255,255,0.92);
+  background: rgba(0,0,0,0.20);
+  padding: 0 14px;
+  margin-bottom: 12px;
+}
+
+.riko-settings-status {
+  height: 18px;
+  color: rgba(0,255,213,0.92);
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.riko-settings-tabs .nav-link {
+  color: rgba(255,255,255,0.70);
+  font-weight: 800;
+}
+
+.riko-settings-tabs .nav-link.active {
+  color: rgba(255,255,255,0.95) !important;
+  background: rgba(111,124,255,0.18);
+  border-color: rgba(111,124,255,0.35);
+}
+
+.riko-settings-grid {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.riko-settings-tabcontent {
+  min-height: 340px;
+}
+
+.riko-setting-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  color: rgba(255,255,255,0.88);
+  font-weight: 800;
+}
+
+.riko-settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.riko-settings-footer {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.riko-settings-hint {
+  color: rgba(255,255,255,0.62);
+  font-size: 12.5px;
+}
+
+/* simple theme hooks */
+body.riko-theme-light { background: #f7f7ff !important; }
+body.riko-theme-dark { background: #02040b !important; }
+
+.riko-theme-light .riko-settings-modal { background: rgba(255,255,255,0.76) !important; }
+.riko-theme-dark .riko-settings-modal { background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)) !important; }
+
+/* Laptop-safe spacing: keep side HUD small so it never covers the input. */
+
+@media (max-width: 1180px) {
+  .riko-hud-corner {
+    width: 238px !important;
+    max-width: 22vw !important;
+  }
+
+  .riko-hud-title,
+  .riko-activity-title {
+    font-size: 11px;
+  }
+
+  .riko-hud-subtitle,
+  .riko-status-key,
+  .riko-status-val,
+  .riko-card-label,
+  .riko-activity-feed {
+    font-size: 10px;
+  }
+
+  .riko-card-value {
+    font-size: 13px;
+  }
+}
+
+/* On small windows hide HUD widgets instead of breaking the chat layout. */
+@media (max-width: 900px), (max-height: 650px) {
+  .riko-hud--dock {
+    display: none !important;
+  }
+}
